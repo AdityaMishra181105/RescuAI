@@ -7,22 +7,22 @@ import './App.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
-// Tile layer configurations
+// Tile layer configurations (free providers, no API key required)
 const TILE_LAYERS = {
   dark: {
-    name: 'Dark Mode (CartoDB)',
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    name: 'Dark Mode (OpenStreetMap)',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   },
   light: {
     name: 'Street View (OpenStreetMap)',
-    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   },
-  voyager: {
-    name: 'Voyager (CartoDB)',
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  satellite: {
+    name: 'Satellite View (Esri)',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
   }
 };
 
@@ -593,7 +593,7 @@ export default function App() {
             >
               <option value="dark">🌙 Dark Mode (Recommended)</option>
               <option value="light">☀️ Light Street View</option>
-              <option value="voyager">🗺️ Voyager Map</option>
+              <option value="satellite">🛰️ Satellite Imagery</option>
             </select>
 
             <label className="checkbox-label" style={{ marginTop: '12px' }}>
@@ -686,7 +686,7 @@ export default function App() {
         </aside>
 
         {/* Leaflet Interactive Map */}
-        <section className="map-wrapper">
+        <section className={`map-wrapper map-theme-${tileStyle}`}>
           {isAddingMode && (
             <div className="map-banner">
               📍 Click anywhere on the map to place a new <strong>{newSeverity}</strong> severity marker.
@@ -708,6 +708,7 @@ export default function App() {
             className="leaflet-map"
           >
             <TileLayer
+              key={tileStyle}
               attribution={TILE_LAYERS[tileStyle].attribution}
               url={TILE_LAYERS[tileStyle].url}
             />

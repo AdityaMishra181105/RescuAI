@@ -553,6 +553,11 @@ body {
   background: #0f172a;
 }
 
+/* Dark theme filter applied only to base map tiles so markers and routes keep exact colors */
+.map-theme-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
 /* Legend */
 .map-legend {
   position: absolute;
