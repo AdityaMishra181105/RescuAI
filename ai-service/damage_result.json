@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "percentage_damaged": 35.74,
+  "damaged_pixels": 109797,
+  "total_pixels": 307200,
+  "lat": 28.6124,
+  "lng": 77.2131,
+  "mask_png": "damage_mask.png",
+  "overlay_png": "damage_overlay.png",
+  "before_image": "sample_before.png",
+  "after_image": "sample_after.png"
+}
